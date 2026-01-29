@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Kredit Mobil | IMS Finance</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111827;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 420px;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: #1e3a8a;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .info {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .info div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .info div:last-child {
+            margin-bottom: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            font-size: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .result {
+            margin-top: 25px;
+            background: #ecfeff;
+            border-left: 5px solid #06b6d4;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .result h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .result-item strong {
+            color: #0f172a;
+        }
+
+        .monthly {
+            margin-top: 15px;
+            padding: 15px;
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .monthly span {
+            font-size: 13px;
+            display: block;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Kalkulator Kredit Mobil</h1>
+    <div class="subtitle">IMS Finance</div>
+
+    <div class="info">
+        <div>
+            <span>Harga Mobil</span>
+            <strong>Rp 240.000.000</strong>
+        </div>
+        <div>
+            <span>Down Payment</span>
+            <strong>20%</strong>
+        </div>
+        <div>
+            <span>Lama Kredit</span>
+            <strong>18 Bulan</strong>
+        </div>
+    </div>
+
+    <button onclick="hitung()">Hitung Angsuran</button>
+
+    <div class="result" id="hasil" style="display:none;">
+        <h3>Hasil Perhitungan</h3>
+
+        <div class="result-item">
+            <span>Down Payment</span>
+            <strong id="dp"></strong>
+        </div>
+
+        <div class="result-item">
+            <span>Sisa Kredit</span>
+            <strong id="sisa"></strong>
+        </div>
+
+        <div class="monthly">
+            <span>Angsuran per Bulan</span>
+            <strong id="cicilan"></strong>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatRupiah(angka) {
+        return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function hitung() {
+        const harga = 240000000;
+        const dpPersen = 0.20;
+        const bulan = 18;
+
+        const dp = harga * dpPersen;
+        const sisa = harga - dp;
+        const cicilan = sisa / bulan;
+
+        document.getElementById("dp").innerText = formatRupiah(dp);
+        document.getElementById("sisa").innerText = formatRupiah(sisa);
+        document.getElementById("cicilan").innerText = formatRupiah(cicilan);
+
+        document.getElementById("hasil").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
